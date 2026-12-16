@@ -1,0 +1,107 @@
+/* ===== EXTRA: стеклянные 3D-карточки, каталог ===== */
+:root{
+  --olive:#5D593C; --sage:#78866a; --sage-dark:#59694d;
+  --rose:#904d49; --blush:#D29E9E; --cream:#faf7f2; --ink:#3b3a2c;
+}
+
+/* ---- сетка карточек ---- */
+.glass-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;max-width:1200px;margin:0 auto;padding:0 20px;perspective:1400px}
+.glass-card{
+  --rx:0deg;--ry:0deg;--mx:50%;--my:50%;
+  position:relative;display:block;text-decoration:none;color:var(--ink);
+  border-radius:30px;padding:14px;
+  background:linear-gradient(145deg,rgba(255,255,255,.66),rgba(255,255,255,.26));
+  -webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);
+  border:1px solid rgba(255,255,255,.75);
+  box-shadow:0 34px 60px -24px rgba(93,89,60,.45),0 10px 24px -12px rgba(144,77,73,.25),
+             inset 0 1px 0 rgba(255,255,255,.95),inset 0 -24px 40px rgba(255,255,255,.18);
+  transform-style:preserve-3d;
+  transform:rotateX(var(--rx)) rotateY(var(--ry));
+  transition:transform .25s ease,box-shadow .35s ease;
+  will-change:transform;
+}
+.glass-card:hover{box-shadow:0 50px 80px -26px rgba(93,89,60,.55),0 14px 30px -12px rgba(144,77,73,.3),inset 0 1px 0 #fff,inset 0 -24px 40px rgba(255,255,255,.22)}
+.glass-card::after{ /* блик, идущий за курсором */
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(420px circle at var(--mx) var(--my),rgba(255,255,255,.55),transparent 55%);
+  opacity:0;transition:opacity .3s;mix-blend-mode:soft-light;
+}
+.glass-card:hover::after{opacity:1}
+.glass-img{position:relative;height:300px;border-radius:22px;overflow:hidden;transform:translateZ(38px);
+  box-shadow:0 18px 30px -14px rgba(0,0,0,.35);
+  background:linear-gradient(135deg,#ead7d2,#cfd6c0)}
+.glass-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s ease}
+.glass-card:hover .glass-img img{transform:scale(1.07)}
+.glass-body{padding:22px 14px 12px;transform:translateZ(26px)}
+.glass-num{font-family:'Montserrat',sans-serif;font-size:12px;letter-spacing:3px;color:var(--rose)}
+.glass-body h3{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:600;color:var(--olive);margin:8px 0 10px;line-height:1.1}
+.glass-body p{font-family:'Montserrat',sans-serif;font-size:13.5px;line-height:1.7;color:#6b6a58;font-weight:400}
+.glass-link{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-family:'Montserrat',sans-serif;font-size:13px;font-weight:500;color:var(--sage-dark);
+  padding:9px 18px;border-radius:999px;background:rgba(255,255,255,.55);border:1px solid rgba(120,134,106,.35);transition:.3s}
+.glass-card:hover .glass-link{background:var(--sage);color:#fff;gap:14px}
+
+/* ---- фон 4-й секции (чтобы стекло было видно) ---- */
+.glass-section{position:relative;overflow:hidden;padding:110px 0 120px;
+  background:linear-gradient(180deg,#faf7f2 0%,#f3ece6 100%)}
+.glass-section::before,.glass-section::after{content:"";position:absolute;border-radius:50%;filter:blur(70px);z-index:0;opacity:.75}
+.glass-section::before{width:520px;height:520px;left:-120px;top:60px;background:#e9c2c0}
+.glass-section::after{width:560px;height:560px;right:-140px;bottom:-60px;background:#cfd9bd}
+.glass-section .blob3{position:absolute;width:380px;height:380px;left:42%;top:30%;border-radius:50%;filter:blur(80px);background:#f1dfb8;opacity:.6;z-index:0}
+.glass-section .flowers-container{position:relative;z-index:1}
+
+/* ================= КАТАЛОГ ================= */
+.cat-body{margin:0;background:var(--cream);font-family:'Montserrat',sans-serif;color:var(--ink);min-height:100vh;position:relative;overflow-x:hidden}
+.cat-body::before,.cat-body::after{content:"";position:fixed;border-radius:50%;filter:blur(90px);z-index:0;opacity:.6;pointer-events:none}
+.cat-body::before{width:560px;height:560px;left:-160px;top:-100px;background:#ecc9c6}
+.cat-body::after{width:600px;height:600px;right:-180px;bottom:-140px;background:#d3dcc1}
+.cat-wrap{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:30px 24px 90px}
+.cat-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:50px}
+.cat-logo{font-family:'Cormorant Garamond',serif;font-size:22px;letter-spacing:4px;color:var(--olive);text-transform:uppercase}
+.back-link{font-size:13px;color:var(--sage-dark);text-decoration:none;padding:10px 20px;border-radius:999px;
+  background:rgba(255,255,255,.6);border:1px solid rgba(120,134,106,.35);backdrop-filter:blur(10px);transition:.3s}
+.back-link:hover{background:var(--sage);color:#fff}
+.cat-head{text-align:center;margin-bottom:38px}
+.cat-label{font-size:12px;letter-spacing:5px;color:var(--rose);margin-bottom:14px}
+.cat-head h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(40px,6vw,66px);color:var(--olive);margin:0 0 12px}
+.cat-head p{color:#7a7966;font-size:15px;margin:0}
+.cat-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:28px}
+.cat-tabs a{font-size:13px;text-decoration:none;color:var(--olive);padding:9px 18px;border-radius:999px;background:rgba(255,255,255,.55);
+  border:1px solid rgba(255,255,255,.8);backdrop-filter:blur(10px);transition:.3s}
+.cat-tabs a:hover,.cat-tabs a.active{background:var(--sage);color:#fff;border-color:var(--sage)}
+.cat-sort{display:flex;justify-content:center;gap:10px;align-items:center;margin-bottom:44px;font-size:13px;color:#7a7966}
+.cat-sort button{font-family:inherit;font-size:13px;cursor:pointer;color:var(--olive);padding:7px 16px;border-radius:999px;border:1px solid rgba(120,134,106,.35);background:transparent;transition:.3s}
+.cat-sort button.on{background:var(--olive);color:#fff;border-color:var(--olive)}
+
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;perspective:1600px;align-items:start}
+.cat-grid .glass-card{padding:12px;border-radius:26px;animation:cardIn .7s both}
+@keyframes cardIn{from{opacity:0;transform:translateY(40px) rotateX(12deg)}to{opacity:1}}
+.cat-grid .glass-img{height:270px;border-radius:18px}
+.badge{position:absolute;left:12px;top:12px;z-index:2;font-size:11px;letter-spacing:1px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.75);color:var(--rose);backdrop-filter:blur(6px)}
+.cat-grid .glass-body{padding:18px 10px 8px}
+.cat-grid .glass-body h3{font-size:25px;margin:0 0 6px}
+.cat-grid .glass-body p{font-size:12.5px;margin:0}
+.price-row{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.price{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;color:var(--rose)}
+.btn-compose{font-family:inherit;font-size:12px;cursor:pointer;color:var(--sage-dark);background:rgba(255,255,255,.6);border:1px solid rgba(120,134,106,.4);
+  padding:8px 14px;border-radius:999px;transition:.3s}
+.btn-compose:hover,.glass-card.open .btn-compose{background:var(--sage);color:#fff}
+.btn-compose span{display:inline-block;transition:transform .3s}
+.glass-card.open .btn-compose span{transform:rotate(180deg)}
+.compose{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s ease}
+.glass-card.open .compose{grid-template-rows:1fr}
+.compose-inner{overflow:hidden}
+.compose ul{list-style:none;margin:14px 0 0;padding:14px 0 0;border-top:1px dashed rgba(120,134,106,.5)}
+.compose li{display:flex;justify-content:space-between;font-size:12.5px;padding:5px 0;color:#5f5e4c}
+.compose li b{font-weight:500;color:var(--olive)}
+.order-btn{display:block;text-align:center;margin-top:14px;text-decoration:none;font-size:13px;color:#fff;background:var(--sage);padding:11px;border-radius:12px;transition:.3s}
+.order-btn:hover{background:var(--sage-dark)}
+
+@media(max-width:1100px){.cat-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:900px){.glass-grid{grid-template-columns:1fr;max-width:460px}.cat-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.cat-grid{grid-template-columns:1fr}.cat-top{flex-direction:column;gap:16px}}
+@media(hover:none){.glass-card{transform:none!important}}
+
+/* ===== Перекрываем жёсткую высоту 100vh из style.css, чтобы высокие стеклянные карточки не обрезались ===== */
+.flowers-section{height:auto!important;min-height:100vh;padding-top:90px;padding-bottom:100px}
+.flowers-section.glass-section{display:flex;align-items:center}
+.flowers-section .glass-grid{width:100%}
